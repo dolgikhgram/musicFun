@@ -1,0 +1,274 @@
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    padding: var(--spacing-md) 0;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    background: rgba(30, 41, 59, 0.6);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    transition: transform 180ms ease, background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.item:hover {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: var(--color-border-hover);
+    box-shadow: 
+        var(--shadow-md),
+        0 0 24px rgba(99, 102, 241, 0.2);
+    transform: translateY(-4px);
+}
+
+.item:active {
+    transform: translateY(-2px);
+}
+
+
+/* Track cover fits the card width */
+.cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    transition: transform 300ms ease;
+}
+
+.item:hover .cover {
+    transform: scale(1.05);
+}
+
+/* Info section inside the card */
+.info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.title {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.meta {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Loader */
+.loaderWrap {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner {
+    width: 64px;
+    height: 64px;
+    border: 4px solid rgba(99, 102, 241, 0.2);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Error */
+.errorWrap {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+}
+
+.errorCard {
+    width: 100%;
+    max-width: 560px;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    box-shadow: 
+        0 8px 24px rgba(239, 68, 68, 0.2),
+        0 0 0 1px rgba(239, 68, 68, 0.1) inset;
+}
+
+.errorTitle {
+    color: #fca5a5;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.errorMessage {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.errorActions {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+}
+
+.retryButton {
+    appearance: none;
+    border: 1px solid var(--color-border-hover);
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 100ms ease, box-shadow 180ms ease;
+}
+
+.retryButton:hover {
+    background: rgba(99, 102, 241, 0.25);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.25);
+}
+
+.retryButton:active {
+    transform: translateY(1px);
+}
+
+
+.controlsSticky {
+    position: sticky;
+    top: 60px;
+    z-index: 15;
+    background: rgba(15, 23, 42, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    margin-left: calc(-1 * var(--spacing-md));
+    margin-right: calc(-1 * var(--spacing-md));
+    margin-bottom: var(--spacing-md);
+    width: calc(100% + 2 * var(--spacing-md));
+}
+
+.controlsRow {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px var(--spacing-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+}
+
+.searchInput {
+    appearance: none;
+    width: 100%;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 15px;
+    outline: none;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.searchInput::placeholder {
+    color: var(--color-text-tertiary);
+}
+
+.searchInput:hover {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: var(--color-border-hover);
+}
+
+.searchInput:focus-visible {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: var(--color-primary);
+    box-shadow: 
+        0 0 0 3px rgba(99, 102, 241, 0.2),
+        var(--shadow-glow);
+}
+
+.searchInput:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.paginationWrapper {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    background: rgba(15, 23, 42, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+    margin-left: calc(-1 * var(--spacing-md));
+    margin-right: calc(-1 * var(--spacing-md));
+    margin-top: var(--spacing-md);
+    width: calc(100% + 2 * var(--spacing-md));
+}
+
+.paginationContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px var(--spacing-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .list {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+    
+    .controlsSticky {
+        margin-left: calc(-1 * var(--spacing-sm));
+        margin-right: calc(-1 * var(--spacing-sm));
+        width: calc(100% + 2 * var(--spacing-sm));
+    }
+    
+    .controlsRow {
+        padding: 12px var(--spacing-sm);
+    }
+    
+    .paginationWrapper {
+        margin-left: calc(-1 * var(--spacing-sm));
+        margin-right: calc(-1 * var(--spacing-sm));
+        width: calc(100% + 2 * var(--spacing-sm));
+    }
+    
+    .paginationContainer {
+        padding: 12px var(--spacing-sm);
+    }
+}
+

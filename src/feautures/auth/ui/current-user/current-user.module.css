@@ -1,0 +1,72 @@
+.meInfoContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 18px;
+  border-radius: var(--radius-full);
+  background: rgba(30, 41, 59, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  color: inherit;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.meInfoContainer:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: var(--color-border-hover);
+  box-shadow: 
+    0 6px 18px rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(99, 102, 241, 0.2);
+  transform: translateY(-1px);
+}
+
+.meInfoContainer:active {
+  transform: translateY(0px);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+.usernameLink {
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  letter-spacing: 0.01em;
+  transition: color 150ms ease;
+  padding: 4px 0;
+}
+
+.usernameLink:hover {
+  color: var(--color-accent);
+}
+
+.skeleton {
+  display: inline-block;
+  min-width: 90px;
+  height: 1em;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.2), rgba(34, 211, 238, 0.2), rgba(99, 102, 241, 0.2));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meInfoContainer {
+    transition: none;
+  }
+  
+  .skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,76 @@
+.deleteButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.deleteButton::before {
+    content: '🗑️';
+    font-size: 15px;
+    filter: grayscale(0.3);
+    transition: filter 0.2s ease;
+}
+
+.deleteButton:hover {
+    background: rgba(239, 68, 68, 0.9);
+    color: white;
+    border-color: rgba(239, 68, 68, 0.8);
+    box-shadow: 
+        0 4px 12px rgba(239, 68, 68, 0.4),
+        0 0 20px rgba(239, 68, 68, 0.3);
+    transform: scale(1.05);
+}
+
+.deleteButton:hover::before {
+    filter: grayscale(0);
+}
+
+.deleteButton:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+.deleteButton:focus-visible {
+    outline: none;
+    box-shadow: 
+        0 0 0 3px rgba(239, 68, 68, 0.4),
+        0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.deleteButton:disabled {
+    background: rgba(148, 163, 184, 0.15);
+    color: #94a3b8;
+    border-color: rgba(148, 163, 184, 0.3);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.6;
+}
+
+.deleteButton:disabled:hover {
+    background: rgba(148, 163, 184, 0.15);
+    color: #94a3b8;
+    transform: none;
+    box-shadow: none;
+}
+
+.deleteButton:disabled::before {
+    filter: grayscale(1);
+}
+
